@@ -1,6 +1,6 @@
 /** Right-sidebar view of today's required occurrences. */
 import { useEffect, useState, useSyncExternalStore } from 'react'
-import { IconChecklistOutlineRegular } from '@deepseek-ai/dsh-client-ui-primitives'
+import { AutoTodoIcon } from './AutoTodoIcon.tsx'
 import type { HostObservable, InjectFace, PropsLocale } from '@deepseek-ai/dsh-client-ui-slots'
 import { isBoard, isTaskCompleted, boardDate, rowsFor, type Board } from './board-model.ts'
 import type { BoardActions } from './board-store.ts'
@@ -14,7 +14,7 @@ import { TaskInput, TaskRow } from './TaskControls.tsx'
  * @returns the tab title.
  */
 export function TodayMustTitle({ t }: PropsLocale<'autoTodo'>) {
-  return <><IconChecklistOutlineRegular size={16} className="dsh-auto-todo-sidebarIcon" />{t('panel')}</>
+  return <><AutoTodoIcon size={16} className="dsh-auto-todo-sidebarIcon" />{t('panel')}</>
 }
 
 /** Shared board subscription and task actions for the sidebar. */

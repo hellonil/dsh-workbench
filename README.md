@@ -1,16 +1,16 @@
-# dsh-auto-todo
+# Workbench
 
-English · [简体中文](https://github.com/hellonil/dsh-auto-todo/blob/main/README.zh.md)
+English · [简体中文](./README.zh.md)
 
-Plan must-do and optional work on a daily board, then check off today’s priorities from the DeepSeek Harness sidebar.
+Workbench is a DeepSeek Harness plugin. Plan must-do and optional work on a daily board, then check off today’s priorities from the DeepSeek Harness sidebar.
 
-![Daily board diagram with a must-do checklist and optional work](https://raw.githubusercontent.com/hellonil/dsh-auto-todo/main/docs/assets/hero.png)
+![Workbench illustration: a daily board and a matching sidebar checklist](./docs/assets/hero.svg)
 
 ## Quick example
 
-![Auto Todo board in DeepSeek Harness with sample must-do and optional tasks](./docs/assets/screenshots/app-window.webp)
+![Daily task board in DeepSeek Harness with sample must-do and optional tasks](./docs/assets/screenshots/app-window.webp)
 
-![Auto Todo task editor showing the title, dates, time, and recurrence](./docs/assets/screenshots/feature-closeup.webp)
+![Task editor showing the title, dates, time, and recurrence](./docs/assets/screenshots/feature-closeup.webp)
 
 1. Select **Daily tasks** in the left sidebar to open the dated board.
 2. Add a task. Open its details to add a next step, acceptance criteria, a blocker, or a progress entry.
@@ -18,33 +18,26 @@ Plan must-do and optional work on a daily board, then check off today’s priori
 
 **Today's tasks** are scoped to the selected date; the **Inbox** is shared across dates and collapsed by default. Sync brings forward unfinished daily tasks only, and Clear only affects the displayed date's daily tasks. Click a task to open the right-side editor and set P1–P4 priority (P3 by default).
 
-To run a task, click its play button, select a workspace, edit the opening message if needed, and confirm. Auto-Todo starts a new session and shows its status on the task. Right-click the row and choose **Open session** to jump there. Ending the session does not mark the task complete.
+To run a task, click its play button, select a workspace, edit the opening message if needed, and confirm. The plugin starts a new session and shows its status on the task. Right-click the row and choose **Open session** to jump there. Ending the session does not mark the task complete.
 
 ## Installation
 
-Install from npm with DSH’s `web` profile.
+**Workbench has not had its first release yet.** The GitHub repository name for Workbench is [hellonil/dsh-workbench](https://github.com/hellonil/dsh-workbench), and its planned npm package is `@hellonil/dsh-workbench`. That package is not installable yet.
+
+The legacy [`dsh-auto-todo` npm package](https://www.npmjs.com/package/dsh-auto-todo) and [historical GitHub Releases](https://github.com/hellonil/dsh-auto-todo/releases) remain available. To install the legacy build in DSH’s `web` profile:
 
 ```sh
-dsh plugin --profile web add dsh-auto-todo
+dsh plugin --profile web add dsh-auto-todo@0.1.2
 ```
 
-Alternatively, install the GitHub Release package.
+You can also install a historical Release tarball, such as [v0.1.1](https://github.com/hellonil/dsh-auto-todo/releases/download/v0.1.1/dsh-auto-todo-0.1.1.tgz), by passing its URL to `dsh plugin --profile web add`. Use the version you previously ran if you’re reinstalling for rollback. The legacy package declares support for DeepSeek Harness `0.2.2-rc.5` and `0.2.3-alpha.2`. In DSH Web, enable the legacy bundle under **Plugins** if needed, then refresh.
 
-```sh
-dsh plugin --profile web add https://github.com/hellonil/dsh-auto-todo/releases/download/v0.1.1/dsh-auto-todo-0.1.1.tgz
-```
+### Switch from Auto Todo after the first Workbench release
 
-Supports DeepSeek Harness `0.2.2-rc.5` and `0.2.3-alpha.2`. Open **Plugins** in DSH Web, enable the bundle if needed, and refresh. Disable an older bundle that already provides this feature before enabling this one.
-
-<details>
-<summary>Install from a local checkout</summary>
-
-```sh
-npm pack
-dsh plugin --profile web add ./dsh-auto-todo-0.1.1.tgz
-```
-
-</details>
+1. **Back up.** Record the installed legacy version and stop editing tasks. On the DSH Host, copy the active profile’s `data/auto-todo/` directory (if present) to a safe location outside the profile. It contains `board.json` and, if used, `preferences.md`. If you use Hindsight for preference memory, back up that bank separately; it is not in this directory.
+2. **Disable the legacy bundle.** In DSH Web → **Plugins**, turn off Auto Todo without uninstalling it or deleting its data. Keep only one of the two bundles enabled in the same profile.
+3. **Install and verify.** Once the first Workbench release is available, check its DSH requirements and follow its installation instructions for `@hellonil/dsh-workbench`. Use the same `web` profile, enable Workbench, and refresh. Verify that your existing tasks, sidebar checklist, and preference source are present before making changes. If anything is missing, stop and roll back rather than starting with an empty board.
+4. **Roll back if needed.** Disable Workbench first. If you need to restore the backup, stop the DSH Host, save a separate copy of the current data (restoring replaces changes made since the backup), and copy the backup to its original location before restarting the Host. Re-enable Auto Todo, or reinstall the exact legacy version if removed, then refresh and check your board.
 
 ## Data and compatibility
 
@@ -54,7 +47,7 @@ New tasks use one JSON response from the configured model for the title, start d
 
 With preference memory enabled, manual changes to a task’s title, notes, tags, start date, due date, priority, workspace, or completion enter one Host queue after a successful save. The first edit opens a fixed five-minute window. Each window produces one background model request, and batches run in order across workspaces. Pending learning is not replayed after a restart.
 
-In **Settings → Memory**, preference memory is enabled by default and uses Markdown at `data/auto-todo/preferences.md` in the Host profile. You can select Hindsight instead to use AutoToDo’s dedicated bank at http://127.0.0.1:9077. All workspaces in the profile use the selected source. Each source keeps its own distilled rules. Turning memory off stops learning and recall and keeps the stored preferences. New tasks read the selected source before enrichment when memory is enabled. Memory errors do not block ordinary enrichment.
+In **Settings → Memory**, preference memory is enabled by default and uses Markdown at `data/auto-todo/preferences.md` in the Host profile. You can select Hindsight instead to use the existing AutoToDo bank at http://127.0.0.1:9077. All workspaces in the profile use the selected source. Each source keeps its own distilled rules. Turning memory off stops learning and recall and keeps the stored preferences. New tasks read the selected source before enrichment when memory is enabled. Memory errors do not block ordinary enrichment.
 
 <details>
 <summary>Agent tools</summary>
@@ -67,4 +60,4 @@ Manually prompted main agents can use `auto_todo_list`, `auto_todo_get`, `auto_t
 
 Install dependencies with `npm install --no-package-lock`, then run `npm run bundle`. No DSH source checkout is required.
 
-[MIT](https://github.com/hellonil/dsh-auto-todo/blob/main/LICENSE).
+[MIT](./LICENSE).

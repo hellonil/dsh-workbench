@@ -2,13 +2,12 @@
 
 import type { Context } from '@deepseek-ai/cordis'
 import type {} from '@deepseek-ai/dsh-api-remotes/client'
-import type {} from 'dsh-auto-todo/remote'
+import type {} from '@hellonil/dsh-workbench/remote'
 import type {} from '@deepseek-ai/dsh-client-locale/client'
 import type { MainPanelId } from '@deepseek-ai/dsh-client-ui-layout/client'
 import type {} from '@deepseek-ai/dsh-client-ui-renderer/client'
 import type {} from '@deepseek-ai/dsh-client-ui-sidebar/client'
 import type {} from '@deepseek-ai/dsh-client-ui-sidebar-right/client'
-import { IconChecklistOutlineRegular } from '@deepseek-ai/dsh-client-ui-primitives'
 import type { RemoteResult } from '@deepseek-ai/dsh-typert-protocol'
 import { AutoTodoIcon } from './AutoTodoIcon.tsx'
 import { TodayMustTitle } from './TodayMust.tsx'
@@ -152,7 +151,7 @@ export function mountBoard(ctx: Context): void {
   const id = 'dsh-auto-todo'
   ctx.effect(() => ctx.sidebarRightTabs.register({
     id, kind, title: () => t('panel'),
-    guide: [{ id: 'today', order: 45, title: () => t('panel'), description: () => t('sidebar.today'), icon: IconChecklistOutlineRegular }],
+    guide: [{ id: 'today', order: 45, title: () => t('panel'), description: () => t('sidebar.today'), icon: AutoTodoIcon }],
   }), 'auto-todo: right sidebar tab')
   ctx.slots.inject('sidebar.right.pane.tab', () => ctx.slots.register({
     name: 'sidebar.right.pane.tab', key: id, locale: NS,

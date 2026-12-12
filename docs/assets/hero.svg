@@ -1,12 +1,41 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="318" viewBox="0 0 1200 318" role="img" aria-labelledby="title description">
-<title id="title">dsh-auto-todo</title><desc id="description">Daily must-do and optional tasks share a profile board with a right-sidebar checklist.</desc>
-<rect width="1200" height="318" rx="22" fill="#f2efe8"/>
- <rect x="759" y="42" width="383" height="231" rx="18" fill="#fffdf5" stroke="#c6c9ba" stroke-width="2"/>
- <path d="M949 66v181" stroke="#e2dfd4" stroke-width="2"/>
- <text x="783" y="94" fill="#242a35" font-family="system-ui,sans-serif" font-size="23" font-weight="700">Must do</text>
- <text x="977" y="94" fill="#242a35" font-family="system-ui,sans-serif" font-size="23" font-weight="700">Optional</text>
- <g stroke="#2e5f9e" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="786" y="116" width="25" height="25" rx="5"/><path d="m791 129 6 6 10-13"/><rect x="786" y="157" width="25" height="25" rx="5"/><rect x="786" y="198" width="25" height="25" rx="5"/><path d="M824 129h85m-85 41h65m-65 41h77"/></g>
- <g fill="#667e5d"><rect x="979" y="120" width="23" height="23" rx="5" opacity=".3"/><rect x="1009" y="120" width="23" height="23" rx="5"/><rect x="1039" y="120" width="23" height="23" rx="5" opacity=".55"/><rect x="1069" y="120" width="23" height="23" rx="5" opacity=".17"/><rect x="979" y="150" width="23" height="23" rx="5" opacity=".67"/><rect x="1009" y="150" width="23" height="23" rx="5" opacity=".24"/><rect x="1039" y="150" width="23" height="23" rx="5"/><rect x="1069" y="150" width="23" height="23" rx="5" opacity=".43"/></g>
- <path d="M982 212h106" stroke="#667e5d" stroke-width="3" stroke-linecap="round" stroke-dasharray="12 9"/>
- <rect x="74" y="191" width="63" height="11" rx="5" fill="#2e5f9e"/><rect x="146" y="191" width="39" height="11" rx="5" fill="#667e5d"/><text x="68" y="158" fill="#242a35" font-family="system-ui, sans-serif" font-weight="750" font-size="84" letter-spacing="-4">dsh-auto-todo</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="336" viewBox="0 0 1200 336" role="img" aria-labelledby="title description">
+  <title id="title">Workbench</title>
+  <desc id="description">A work surface holds a daily board split into must-do and optional tasks, alongside its matching sidebar checklist.</desc>
+  <rect width="1200" height="336" rx="24" fill="#0B172B"/>
+
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
+    <text x="68" y="112" fill="#8CC7FF" font-size="23" font-weight="600" letter-spacing="2">DEEPSEEK HARNESS</text>
+    <text x="64" y="197" fill="#ECF5FF" font-size="86" font-weight="750" letter-spacing="-3">Workbench</text>
+    <text x="68" y="239" fill="#8CC7FF" font-size="28">Daily tasks and sidebar checklist</text>
+
+    <g id="work-surface">
+      <path d="M656 264h488l-17 23H673Z" fill="#142843" stroke="#8CC7FF" stroke-opacity=".55" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M684 278h432" stroke="#8CC7FF" stroke-opacity=".25" stroke-width="2" stroke-linecap="round"/>
+    </g>
+
+    <g id="daily-board">
+      <rect x="678" y="56" width="298" height="207" rx="18" fill="#142843" stroke="#8CC7FF" stroke-opacity=".6" stroke-width="2"/>
+      <text x="702" y="99" fill="#ECF5FF" font-size="27" font-weight="650">Daily board</text>
+      <path d="M678 114h298m-149 0v149" fill="none" stroke="#8CC7FF" stroke-opacity=".25" stroke-width="2"/>
+      <text x="702" y="146" fill="#63E2D8" font-size="22" font-weight="600">Must do</text>
+      <text x="850" y="146" fill="#8CC7FF" font-size="22" font-weight="600">Optional</text>
+      <rect x="703" y="169" width="22" height="22" rx="5" fill="#63E2D8"/>
+      <path d="m708 180 4 4 8-9" fill="none" stroke="#0B172B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="704" y="211" width="20" height="20" rx="5" fill="none" stroke="#8CC7FF" stroke-width="2"/>
+      <path d="M736 180h61m-61 41h46" stroke="#8CC7FF" stroke-width="4" stroke-linecap="round"/>
+      <rect x="850" y="168" width="99" height="25" rx="7" fill="#8CC7FF" fill-opacity=".14"/>
+      <rect x="850" y="209" width="99" height="25" rx="7" fill="#8CC7FF" fill-opacity=".14"/>
+      <path d="M861 180h56m-56 41h43" stroke="#8CC7FF" stroke-opacity=".75" stroke-width="4" stroke-linecap="round"/>
+    </g>
+
+    <g id="sidebar-checklist">
+      <rect x="994" y="106" width="128" height="157" rx="18" fill="#142843" stroke="#63E2D8" stroke-opacity=".7" stroke-width="2"/>
+      <text x="1012" y="146" fill="#ECF5FF" font-size="22" font-weight="600">Checklist</text>
+      <path d="M1013 157h90" stroke="#63E2D8" stroke-opacity=".3" stroke-width="2"/>
+      <rect x="1013" y="169" width="22" height="22" rx="5" fill="#63E2D8"/>
+      <path d="m1018 180 4 4 8-9" fill="none" stroke="#0B172B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="1014" y="211" width="20" height="20" rx="5" fill="none" stroke="#8CC7FF" stroke-width="2"/>
+      <path d="M1046 180h54m-54 41h40" stroke="#8CC7FF" stroke-width="4" stroke-linecap="round"/>
+    </g>
+  </g>
 </svg>

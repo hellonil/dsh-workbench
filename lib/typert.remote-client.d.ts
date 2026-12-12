@@ -4,7 +4,7 @@ import type {
   TypertRemoteInfo,
   TypertRemoteMethod,
 } from '@deepseek-ai/dsh-typert-protocol'
-import type { TaskClassification, TaskModelGroup, TaskModelSettings, TaskModelUpdate } from 'dsh-auto-todo/types'
+import type { TaskClassification, TaskModelGroup, TaskModelSettings, TaskModelUpdate } from '@hellonil/dsh-workbench/types'
 
 declare module '@deepseek-ai/dsh-typert-protocol' {
   interface TypertRemoteNamespace$6175746f546f646f4d6f64656c {

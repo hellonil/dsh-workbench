@@ -19,7 +19,7 @@ concurrency:
 jobs:
   publish:
     if: >-
-      github.repository == 'hellonil/dsh-auto-todo' &&
+      github.repository == 'hellonil/dsh-workbench' &&
       ((github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') ||
        (github.event_name == 'release' && !github.event.release.draft && !github.event.release.prerelease))
     runs-on: ubuntu-latest
@@ -29,8 +29,8 @@ jobs:
       id-token: write
     env:
       RELEASE_TAG: ${{ inputs.tag || github.event.release.tag_name }}
-      PACKAGE_NAME: 'dsh-auto-todo'
-      ARCHIVE_PREFIX: 'dsh-auto-todo'
+      PACKAGE_NAME: '@hellonil/dsh-workbench'
+      ARCHIVE_PREFIX: 'hellonil-dsh-workbench'
     steps:
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
         with:

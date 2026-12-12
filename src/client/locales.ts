@@ -64,10 +64,10 @@ export const zh = {
   'selection.cancel': '取消',
   'selection.confirm': '确定',
   'selection.saving': '正在创建…',
-  'selection.failed': '未能确认任务是否已创建。请检查任务管理后再重试。',
+  'selection.failed': '未能确认任务是否已创建。请检查工作台后再重试。',
   'selection.saved': '任务已创建',
   ...quotesZh,
-  'panel': '任务管理',
+  'panel': '工作台',
   'sidebar.today': '今日必做',
   'sidebar.empty': '今天没有必做任务',
   'nav.tasks': '任务',
@@ -82,7 +82,7 @@ export const zh = {
   'memory.markdown': 'Markdown（默认）',
   'memory.hindsight': 'Hindsight',
   'memory.hindsightEndpoint': '服务地址',
-  'memory.hindsightBank': 'AutoToDo 专用记忆库',
+  'memory.hindsightBank': '工作台专用记忆库',
   'memory.hindsightConnection': '连接状态',
   'memory.hindsightRefresh': '刷新状态',
   'memory.hindsight.checking': '正在检查连接…',
@@ -323,10 +323,10 @@ export const en: Record<AutoTodoKey, string> = {
   'selection.cancel': 'Cancel',
   'selection.confirm': 'Confirm',
   'selection.saving': 'Creating…',
-  'selection.failed': 'Could not confirm creation. Check Task management before retrying.',
+  'selection.failed': 'Could not confirm creation. Check Workbench before retrying.',
   'selection.saved': 'Task created',
   ...quotesEn,
-  'panel': 'Task management',
+  'panel': 'Workbench',
   'sidebar.today': 'Today’s must-do tasks',
   'sidebar.empty': 'No must-do tasks today',
   'nav.tasks': 'Tasks',
@@ -341,7 +341,7 @@ export const en: Record<AutoTodoKey, string> = {
   'memory.markdown': 'Markdown (default)',
   'memory.hindsight': 'Hindsight',
   'memory.hindsightEndpoint': 'Service URL',
-  'memory.hindsightBank': 'Dedicated AutoToDo memory bank',
+  'memory.hindsightBank': 'Dedicated Workbench memory bank',
   'memory.hindsightConnection': 'Connection status',
   'memory.hindsightRefresh': 'Refresh status',
   'memory.hindsight.checking': 'Checking connection…',
@@ -577,7 +577,7 @@ function pack(quotes: Readonly<Record<string, string>>, text: Readonly<Record<st
 }
 
 const restJa = {
-  'panel': 'タスク', 'nav.tasks': 'タスク', 'nav.stats': '統計', 'nav.inspiration': 'アイデア',
+  'panel': 'Workbench', 'nav.tasks': 'タスク', 'nav.stats': '統計', 'nav.inspiration': 'アイデア',
   'header.previous': '前へ', 'header.next': '次へ', 'header.today': '今日', 'header.sync': '同期', 'header.clear': '消去',
   'column.must': '必須', 'column.optional': '受信箱', 'column.progress': '必須 {percent}%', 'column.progressEmpty': 'この日に必須はありません',
   'add.must': '必須を追加して Enter', 'add.optional': '受信箱に追加して Enter',
@@ -629,7 +629,7 @@ export const ja: Record<AutoTodoKey, string> = pack(quoteLine('今日の一言')
 
 const restEs = {
   ...restJa,
-  'panel': 'Tareas', 'nav.tasks': 'Tareas', 'nav.stats': 'Estadísticas', 'nav.inspiration': 'Ideas',
+  'panel': 'Workbench', 'nav.tasks': 'Tareas', 'nav.stats': 'Estadísticas', 'nav.inspiration': 'Ideas',
   'header.previous': 'Anterior', 'header.next': 'Siguiente', 'header.today': 'Hoy', 'header.sync': 'Sincronizar', 'header.clear': 'Vaciar',
   'column.must': 'Imprescindible', 'column.optional': 'Bandeja de entrada',
   'column.progress': 'Imprescindibles al {percent}%', 'column.progressEmpty': 'Este día no tiene imprescindibles',
@@ -676,7 +676,7 @@ export const es: Record<AutoTodoKey, string> = pack(quoteLine('Frase'), restEs)
 
 const restFr = {
   ...restEs,
-  'panel': 'Tâches', 'nav.tasks': 'Tâches', 'nav.stats': 'Stats', 'nav.inspiration': 'Idées',
+  'panel': 'Workbench', 'nav.tasks': 'Tâches', 'nav.stats': 'Stats', 'nav.inspiration': 'Idées',
   'header.previous': 'Précédent', 'header.next': 'Suivant', 'header.today': 'Aujourd’hui', 'header.sync': 'Synchroniser', 'header.clear': 'Vider',
   'column.must': 'Indispensable', 'column.optional': 'Boîte de réception',
   'column.progress': 'Indispensables à {percent} %', 'column.progressEmpty': 'Aucun indispensable ce jour',
@@ -723,7 +723,7 @@ export const fr: Record<AutoTodoKey, string> = pack(quoteLine('Phrase'), restFr)
 
 const restDe = {
   ...restFr,
-  'panel': 'Aufgaben', 'nav.tasks': 'Aufgaben', 'nav.stats': 'Statistik', 'nav.inspiration': 'Ideen',
+  'panel': 'Workbench', 'nav.tasks': 'Aufgaben', 'nav.stats': 'Statistik', 'nav.inspiration': 'Ideen',
   'header.previous': 'Zurück', 'header.next': 'Weiter', 'header.today': 'Heute', 'header.sync': 'Abgleichen', 'header.clear': 'Leeren',
   'column.must': 'Pflicht', 'column.optional': 'Posteingang',
   'column.progress': 'Pflicht zu {percent} %', 'column.progressEmpty': 'An diesem Tag gibt es keine Pflicht',
@@ -770,7 +770,7 @@ export const de: Record<AutoTodoKey, string> = pack(quoteLine('Satz'), restDe)
 
 const restRu = {
   ...restDe,
-  'panel': 'Задачи', 'nav.tasks': 'Задачи', 'nav.stats': 'Статистика', 'nav.inspiration': 'Идеи',
+  'panel': 'Workbench', 'nav.tasks': 'Задачи', 'nav.stats': 'Статистика', 'nav.inspiration': 'Идеи',
   'header.previous': 'Назад', 'header.next': 'Дальше', 'header.today': 'Сегодня', 'header.sync': 'Перенести', 'header.clear': 'Очистить',
   'column.must': 'Обязательно', 'column.optional': 'Входящие',
   'column.progress': 'Обязательные {percent}%', 'column.progressEmpty': 'В этот день нет обязательных',

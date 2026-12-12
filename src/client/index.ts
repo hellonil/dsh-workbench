@@ -1,6 +1,6 @@
 /** Client entry for daily tasks and model operations. */
 import type { Context } from '@deepseek-ai/cordis'
-import remote from 'dsh-auto-todo/remote'
+import remote from '@hellonil/dsh-workbench/remote'
 import { inject, mountBoard } from './mount.ts'
 
 export { inject } from './mount.ts'

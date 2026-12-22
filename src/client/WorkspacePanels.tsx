@@ -3,8 +3,10 @@ import { useEffect } from 'react'
 import { Button } from '@deepseek-ai/dsh-client-ui-primitives'
 import type { InjectFace, PropsLocale } from '@deepseek-ai/dsh-client-ui-slots'
 import { AutoTodoPage, type AutoTodoInjected } from './AutoTodoPage.tsx'
+import { BotPage, type BotInjected } from './BotPage.tsx'
 import { TodayMust, type TodayMustInjected } from './TodayMust.tsx'
 import type { WorkspaceBoard } from './workspace-board.ts'
+import type { createWorkspaceBot } from './workspace-bot.ts'
 
 export interface WorkspaceSyncInjected {
   activate: () => () => void
@@ -43,6 +45,40 @@ InjectFace<AutoTodoInjected & WorkspaceSyncInjected> & PropsLocale<'autoTodo'>) 
   return <>
     <BoardStatus state={state} retry={retrySync} t={props.t} main />
     {state.hasBoard && <AutoTodoPage {...props} />}
+  </>
+}
+
+export interface BotSyncInjected {
+  activate: () => () => void
+  retrySync: WorkspaceBoard['retry']
+  retryBot: ReturnType<typeof createWorkspaceBot>['retry']
+  hooks: { syncState: WorkspaceBoard['status']; botSync: ReturnType<typeof createWorkspaceBot>['status'] }
+}
+
+export function BotWorkspaceMain({ activate, retrySync, retryBot, useSyncState, useBotSync, ...props }:
+InjectFace<BotInjected & BotSyncInjected> & PropsLocale<'autoTodo'>) {
+  useEffect(activate, [activate])
+  const boardState = useSyncState(value => value)
+  const botState = useBotSync(value => value)
+  return <>
+    {botState.load === 'loadFailed' && !botState.hasBot && (
+      <div className="dsh-auto-todo-page" style={{ minHeight: 0, padding: '8px 12px', gap: 6 }} role="alert">
+        <span>{props.t('bot.syncLoadFailed')}</span>{' '}
+        <Button size="sm" onClick={() => { void retryBot() }}>{props.t('bot.syncRetry')}</Button>
+      </div>
+    )}
+    {botState.saveFailed && (
+      <div className="dsh-auto-todo-page" style={{ minHeight: 0, padding: '8px 12px' }} role="alert">
+        {props.t('bot.syncSaveFailed')}
+      </div>
+    )}
+    {!botState.hasBot && botState.load !== 'loadFailed' && (
+      <div className="dsh-auto-todo-page" style={{ minHeight: 0, padding: '8px 12px' }} role="status">
+        {props.t('bot.syncLoading')}
+      </div>
+    )}
+    <BoardStatus state={boardState} retry={retrySync} t={props.t} main />
+    {botState.hasBot && <BotPage {...props} />}
   </>
 }
 

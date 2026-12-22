@@ -1,12 +1,14 @@
 /** Host APIs for the profile's task board and its optional model actions. */
 import type { Context } from '@deepseek-ai/cordis';
-import { TypertRemoteService } from '@deepseek-ai/dsh-typert-protocol';
-import type { TaskClassification, TaskModelGroup, TaskModelSettings, TaskModelUpdate } from './types.ts';
+import { type TaskClassification, type TaskModelGroup, type TaskModelSettings, type TaskModelUpdate } from './types.ts';
+declare const TypertRemoteService: typeof import("@deepseek-ai/dsh-typert-protocol").TypertRemoteService;
 declare module '@deepseek-ai/dsh-typert-protocol' {
     interface RemoteErrorDetailsMap {
         'autoTodo/invalidSettings': Record<string, never>;
         'autoTodo/jevFailed': Record<string, never>;
         'autoTodo/executionForbidden': Record<string, never>;
+        'autoTodo/executionUnavailable': Record<string, never>;
+        'autoTodo/executionInvalid': Record<string, never>;
         'autoTodo/modelFailed': Record<string, never>;
     }
 }
@@ -14,6 +16,14 @@ declare module '@deepseek-ai/dsh-typert-protocol' {
 export default class AutoTodoModel extends TypertRemoteService {
     static inject: string[];
     private readonly board;
+    private readonly bot;
+    private readonly markdownMemory;
+    private hindsightMemory;
+    private readonly preferenceQueue;
+    private readonly preferenceReady;
+    private memory;
+    private memoryGeneration;
+    private settingsWrites;
     constructor(ctx: Context);
     /** Read a committed board only when it changed since the previous client snapshot. */
     boardSnapshot(revision: number): Promise<string>;
@@ -21,7 +31,9 @@ export default class AutoTodoModel extends TypertRemoteService {
     boardImport(snapshot: string): Promise<string>;
     /** Apply one validated operation to the latest host board. */
     boardApply(operation: string): Promise<string>;
-    private startTaskRun;
+    private taskRunStatus;
+    private hasWorkspace;
+    private runTask;
     private read;
     private snapshot;
     /**
@@ -35,6 +47,12 @@ export default class AutoTodoModel extends TypertRemoteService {
      * @returns committed settings with the key omitted.
      */
     save(request: TaskModelUpdate): Promise<TaskModelSettings>;
+    private saveModelSettings;
+    private memoryPatch;
+    private writeSettings;
+    private saveMemorySettings;
+    private commitSettings;
+    private configureMemory;
     dshModels(): Promise<TaskModelGroup[]>;
     private jev;
     /**
@@ -44,8 +62,9 @@ export default class AutoTodoModel extends TypertRemoteService {
      * @returns available model names.
      */
     models(request: TaskModelUpdate, signal: AbortSignal): Promise<string[]>;
-    private hasWorkspace;
+    private learn;
     private enrich;
+    private structuredText;
     private generate;
     /**
      * Select existing tags for one task using its title, tags and notes.
@@ -62,3 +81,4 @@ export default class AutoTodoModel extends TypertRemoteService {
      */
     describeTag(content: string, signal: AbortSignal): Promise<string>;
 }
+export {};

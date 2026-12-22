@@ -9,7 +9,8 @@ import { describe, expect, it, onTestFinished } from 'vitest'
 import { BOARD_STORAGE_KEY, captureBoardImport } from '../src/client/board-seed.ts'
 import { boardDate, emptyBoard } from '../src/client/board-model.ts'
 import { AutoTodoIcon } from '../src/client/AutoTodoIcon.tsx'
-import { PANEL_ID, mountBoard, inject } from '../src/client/mount.ts'
+import { BOT_PANEL_ID, PANEL_ID, mountBoard, inject } from '../src/client/mount.ts'
+import { BotIcon } from '../src/client/BotIcon.tsx'
 import { en, zh } from '../src/client/locales.ts'
 
 describe('auto todo plugin', () => {
@@ -30,6 +31,11 @@ describe('auto todo plugin', () => {
   it('draws the sidebar glyph at the requested size', () => {
     const view = render(<AutoTodoIcon size={24} />)
     expect(view.container.querySelector('svg')?.getAttribute('width')).toBe('24')
+  })
+
+  it('draws the Bot glyph at the requested size', () => {
+    const view = render(<BotIcon size={20} />)
+    expect(view.container.querySelector('svg')?.getAttribute('width')).toBe('20')
   })
 
   it('registers the main panel and the sidebar entry, then removes both', async () => {
@@ -62,15 +68,20 @@ describe('auto todo plugin', () => {
     expect(registrations.has('auto-todo')).toBe(true)
     expect(ctx.slots.entries('sidebar.right.pane.tab')).toHaveLength(1)
     expect(ctx.slots.entries('sidebar.right.pane.tab.title')).toHaveLength(1)
-    expect(ctx.slots.entries('main').map(entry => entry.options.key)).toEqual([PANEL_ID])
-    const panel = ctx.slots.entries('sidebar.panellist')[0]!
-    expect(panel.options.id).toBe(PANEL_ID)
-    const injected = (ctx.slots.entries('main')[0]!.inject as () => { now: () => number })()
+    expect(ctx.slots.entries('main').map(entry => entry.options.key).sort()).toEqual([BOT_PANEL_ID, PANEL_ID].sort())
+    const panels = ctx.slots.entries('sidebar.panellist')
+    expect(panels.map(entry => entry.options.id).sort()).toEqual([BOT_PANEL_ID, PANEL_ID].sort())
+    const panel = panels.find(entry => entry.options.id === PANEL_ID)!
+    const botPanel = panels.find(entry => entry.options.id === BOT_PANEL_ID)!
+    const injected = (ctx.slots.entries('main').find(entry => entry.options.key === PANEL_ID)!.inject as () => { now: () => number })()
     expect(injected.now()).toBeGreaterThan(0)
     const label = panel.options.label
+    const botLabel = botPanel.options.label
     expect(typeof label === 'function' ? label() : label).toBe(en.panel)
+    expect(typeof botLabel === 'function' ? botLabel() : botLabel).toBe(en['bot.panel'])
     ctx.locale.setLocale('zh')
     expect(typeof label === 'function' ? label() : label).toBe(zh.panel)
+    expect(typeof botLabel === 'function' ? botLabel() : botLabel).toBe(zh['bot.panel'])
     await fiber.dispose()
     expect(document.querySelector(styles)).toBeNull()
     expect(ctx.slots.entries('main')).toEqual([])

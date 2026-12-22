@@ -15,6 +15,8 @@ import { boardActions, suggestedTaskPatch, taskEnrichmentContext } from './board
 import { enrichmentInput, enrichmentInstruction, enrichmentPreferenceInstruction, parseTaskSuggestions } from './task-enrichment.ts'
 import { boardDate } from './client/board-model.ts'
 import { HostBoard } from './host-board.ts'
+import { decodeBotCommand } from './bot-validation.ts'
+import { HostBot } from './host-bot.ts'
 import { decodeTaskRunRequest, startTaskRun } from './task-runner.ts'
 
 const { credentialRef } = await hostModule<typeof import('@deepseek-ai/dsh-credentials')>('@deepseek-ai/dsh-credentials')
@@ -95,6 +97,7 @@ export default class AutoTodoModel extends TypertRemoteService {
   static inject = ['typert', 'llm', 'agentDefaultModel', 'credentials', 'profileContext', 'tools', 'agents']
 
   private readonly board: HostBoard
+  private readonly bot: HostBot
   private readonly markdownMemory: MarkdownPreferenceMemory
   private hindsightMemory = new PreferenceMemory()
   private readonly preferenceQueue: PreferenceQueue
@@ -106,6 +109,7 @@ export default class AutoTodoModel extends TypertRemoteService {
   constructor(ctx: Context) {
     super(ctx, 'autoTodoModel', { namespace: 'autoTodoModel' })
     this.board = new HostBoard(ctx.profileContext.dir)
+    this.bot = new HostBot(ctx.profileContext.dir)
     this.markdownMemory = new MarkdownPreferenceMemory(ctx.profileContext.dir)
     this.preferenceQueue = new PreferenceQueue(
       (batch, signal) => this.learn(batch, signal),
@@ -165,6 +169,19 @@ export default class AutoTodoModel extends TypertRemoteService {
     }
     if (envelope?.name === 'taskRunStatus' && typeof envelope.request === 'string') {
       return this.taskRunStatus(envelope.request)
+    }
+    if (envelope?.name === 'botSnapshot' && typeof envelope.request === 'number') {
+      if (this.ctx.invocation?.peer.principal.kind !== 'owner') {
+        throw invalid('Only the Host owner can read the Bot')
+      }
+      return JSON.stringify(await this.bot.getSnapshot(envelope.request))
+    }
+    if (envelope?.name === 'botApply' && typeof envelope.request === 'string') {
+      if (this.ctx.invocation?.peer.principal.kind !== 'owner') {
+        throw invalid('Only the Host owner can update the Bot')
+      }
+      const command = decodeBotCommand(envelope.request)
+      return JSON.stringify(await this.bot.apply(command.apply))
     }
     if (envelope?.name === 'enrichNewTask' && typeof envelope.request === 'string') {
       const invocation = this.ctx.invocation

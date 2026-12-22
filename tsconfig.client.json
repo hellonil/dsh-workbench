@@ -8,7 +8,8 @@
     "src/client",
     "src/css-modules.d.ts",
     "src/types.ts",
-    "src/board-actions.ts"
+    "src/board-actions.ts",
+    "src/client/bot-model.ts"
   ],
   "extends": "./tsconfig.json"
 }

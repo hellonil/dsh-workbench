@@ -1,0 +1,133 @@
+.dsh-bot-page .dsh-bot-identity {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 16px;
+}
+
+.dsh-bot-page h1 {
+  margin: 0;
+  font-family: "Songti SC", "STSong", Georgia, serif;
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 500;
+}
+
+.dsh-bot-nameField,
+.dsh-bot-composer label,
+.dsh-bot-krEdit label,
+.dsh-bot-approval label {
+  display: grid;
+  gap: 4px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.dsh-bot-section,
+.dsh-bot-list,
+.dsh-bot-krList {
+  display: grid;
+  gap: 12px;
+}
+
+.dsh-bot-list,
+.dsh-bot-krList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dsh-bot-composer,
+.dsh-bot-cardHead,
+.dsh-bot-cardMeta,
+.dsh-bot-krHead,
+.dsh-bot-krEdit,
+.dsh-bot-task,
+.dsh-bot-taskHead,
+.dsh-bot-approval,
+.dsh-bot-approvalActions,
+.dsh-bot-history {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.dsh-bot-composer {
+  align-items: flex-end;
+}
+
+.dsh-bot-grow {
+  flex: 1 1 220px;
+}
+
+.dsh-bot-card {
+  display: grid;
+  gap: 12px;
+}
+
+.dsh-bot-cardHead,
+.dsh-bot-krHead,
+.dsh-bot-taskHead,
+.dsh-bot-history {
+  justify-content: space-between;
+  width: 100%;
+}
+
+.dsh-bot-period,
+.dsh-bot-summary {
+  margin: 0;
+  color: var(--muted);
+}
+
+.dsh-bot-card h2 {
+  margin: 0;
+}
+
+.dsh-bot-meter {
+  width: 100%;
+  height: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--well);
+}
+
+.dsh-bot-meter > span {
+  display: block;
+  height: 100%;
+  background: var(--dsw-alias-state-business-primary, #3b6fe8);
+}
+
+.dsh-bot-kr,
+.dsh-bot-task,
+.dsh-bot-approval {
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+}
+
+.dsh-bot-kr,
+.dsh-bot-approval {
+  display: grid;
+  gap: 8px;
+}
+
+.dsh-bot-taskBody {
+  flex: 1 1 200px;
+  min-width: 0;
+  display: grid;
+  gap: 4px;
+}
+
+.dsh-bot-taskBody p,
+.dsh-bot-approval p,
+.dsh-bot-history p {
+  margin: 0;
+}
+
+@media (max-width: 720px) {
+  .dsh-bot-composer,
+  .dsh-bot-cardHead,
+  .dsh-bot-task {
+    align-items: stretch;
+  }
+}

@@ -12,9 +12,10 @@ Workbench is a DeepSeek Harness plugin. Plan must-do and optional work on a dail
 
 ![Task editor showing the title, dates, time, and recurrence](./docs/assets/screenshots/feature-closeup.webp)
 
-1. Select **Daily tasks** in the left sidebar to open the dated board.
+1. Select **Workbench** in the left sidebar to open the dated board.
 2. Add a task. Open its details to add a next step, acceptance criteria, a blocker, or a progress entry.
 3. Use the right-sidebar checklist to add or complete today’s must-do tasks. Both views share the same board.
+4. Select **Bot** in the left sidebar, beside Workbench. Set OKRs, review task todos and execution progress, and decide the approval queue.
 
 **Today's tasks** are scoped to the selected date; the **Inbox** is shared across dates and collapsed by default. Sync brings forward unfinished daily tasks only, and Clear only affects the displayed date's daily tasks. Click a task to open the right-side editor and set P1–P4 priority (P3 by default).
 
@@ -42,6 +43,8 @@ You can also install a historical Release tarball, such as [v0.1.1](https://gith
 ## Data and compatibility
 
 The board is stored on the DSH Host in `data/auto-todo/board.json`, shared by workspaces in the same profile. New profiles start empty unless an existing browser board is imported. If the Host already has a board, its data takes priority.
+
+The Bot name, OKRs, and approval queue are stored beside the board in `bot.json`. Task todos and execution progress still come from the Workbench board. Tasks whose execution is waiting for confirmation appear on the approvals page and can be queued, then approved or rejected.
 
 New tasks use one JSON response from the configured model for the title, start date (today in Asia/Shanghai by default), and priority, with optional notes, existing tags, due date, and an existing DSH session workspace. A title rewrite requires a note and preserves the original wording. An unspecified workspace uses the default. Model failures do not prevent task creation. Manual classification still only adds tags. Automatic suggestions in JEV mode require an endpoint that supports `chat/completions`.
 

@@ -4,6 +4,8 @@ import type { MainPanelId } from '@deepseek-ai/dsh-client-ui-layout/client';
 import { zh } from './locales.ts';
 /** Sidebar entry and main panel id. */
 export declare const PANEL_ID: MainPanelId;
+/** Bot panel id, registered beside Workbench in the left sidebar. */
+export declare const BOT_PANEL_ID: MainPanelId;
 /** Services required to register the panel. */
 export declare const inject: string[];
 declare module '@deepseek-ai/dsh-client-ui-slots' {

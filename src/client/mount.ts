@@ -10,8 +10,10 @@ import type {} from '@deepseek-ai/dsh-client-ui-sidebar/client'
 import type {} from '@deepseek-ai/dsh-client-ui-sidebar-right/client'
 import type { RemoteResult } from '@deepseek-ai/dsh-typert-protocol'
 import { AutoTodoIcon } from './AutoTodoIcon.tsx'
+import { BotIcon } from './BotIcon.tsx'
 import { TodayMustTitle } from './TodayMust.tsx'
-import { WorkspaceMain, WorkspaceSidebar } from './WorkspacePanels.tsx'
+import { BotWorkspaceMain, WorkspaceMain, WorkspaceSidebar } from './WorkspacePanels.tsx'
+import { createWorkspaceBot } from './workspace-bot.ts'
 import { loadDshModels, type ModelActions } from './model-actions.ts'
 import { captureBoardImport } from './board-seed.ts'
 import { createWorkspaceBoard } from './workspace-board.ts'
@@ -21,10 +23,14 @@ import type { TaskRun } from './board-model.ts'
 import { de, en, es, fr, ja, NS, pt, ru, zh } from './locales.ts'
 import { mountSelectionTask } from './selection-task.ts'
 import boardCss from './AutoTodoPage.css?inline'
+import botCss from './BotPage.css?inline'
 import selectionCss from './selection-task.css?inline'
 
 /** Sidebar entry and main panel id. */
 export const PANEL_ID = 'auto-todo' as MainPanelId
+
+/** Bot panel id, registered beside Workbench in the left sidebar. */
+export const BOT_PANEL_ID = 'workbench-bot' as MainPanelId
 
 /** Services required to register the panel. */
 export const inject = ['slots', 'locale', 'remote', 'sidebarRightTabs']
@@ -45,7 +51,7 @@ export function mountBoard(ctx: Context): void {
   ctx.effect(() => {
     const style = document.createElement('style')
     style.dataset.pluginCss = 'dsh-auto-todo'
-    style.textContent = boardCss + '\n' + selectionCss
+    style.textContent = boardCss + '\n' + botCss + '\n' + selectionCss
     document.head.appendChild(style)
     return () => { style.remove() }
   }, 'auto-todo: board styles')
@@ -59,6 +65,10 @@ export function mountBoard(ctx: Context): void {
     boardApply: operation => read(api.boardApply(operation)),
   }, importSource)
   const { store, status, retry: retrySync } = workspace
+  const bot = createWorkspaceBot({
+    snapshot: revision => read(api.boardApply(JSON.stringify({ name: 'botSnapshot', request: revision }))),
+    apply: operation => read(api.boardApply(JSON.stringify({ name: 'botApply', request: operation }))),
+  })
   type WorkspaceSource = Parameters<typeof createExecutionActions>[0]['workspaceList']
   type SessionId = Parameters<typeof ctx.remote.session.state>[0]['sessionId']
   const workspaceService: { list: WorkspaceSource } | undefined = ctx.get('workspaces')
@@ -88,6 +98,7 @@ export function mountBoard(ctx: Context): void {
   })
   ctx.effect(() => execution.dispose, 'auto-todo: task sessions')
   ctx.effect(() => workspace.dispose, 'auto-todo: workspace sync')
+  ctx.effect(() => bot.dispose, 'auto-todo: bot sync')
   const model: ModelActions = {
     settings: () => read(api.settings()),
     dshModels: () => loadDshModels(
@@ -131,8 +142,14 @@ export function mountBoard(ctx: Context): void {
     }), 'auto-todo: selection task')
   })
   const hooks = { board: store, activity, syncState: status }
+  const botHooks = { bot: bot.store, board: store, botSync: bot.status, syncState: status }
   const activateMain = () => workspace.attach(true)
   const activateSidebar = () => workspace.attach(false)
+  const activateBot = () => {
+    const stopBoard = workspace.attach(true)
+    const stopBot = bot.attach()
+    return () => { stopBot(); stopBoard() }
+  }
   const now = Date.now
   ctx.slots.inject('main', () => ctx.slots.register({
     name: 'main',
@@ -140,6 +157,15 @@ export function mountBoard(ctx: Context): void {
     locale: NS,
     inject: () => ({ actions: store.actions, now, model, tasks, execution, hooks, activate: activateMain, retrySync }),
   }, WorkspaceMain))
+  ctx.slots.inject('main', () => ctx.slots.register({
+    name: 'main',
+    key: BOT_PANEL_ID,
+    locale: NS,
+    inject: () => ({
+      now, botActions: bot.store.actions, boardActions: store.actions, execution, hooks: botHooks,
+      activate: activateBot, retrySync, retryBot: bot.retry,
+    }),
+  }, BotWorkspaceMain))
   ctx.slots.inject('sidebar.panellist', () => ctx.slots.register({
     name: 'sidebar.panellist',
     id: PANEL_ID,
@@ -147,6 +173,13 @@ export function mountBoard(ctx: Context): void {
     locale: NS,
     label: () => t('panel'),
   }, AutoTodoIcon))
+  ctx.slots.inject('sidebar.panellist', () => ctx.slots.register({
+    name: 'sidebar.panellist',
+    id: BOT_PANEL_ID,
+    order: 41,
+    locale: NS,
+    label: () => t('bot.panel'),
+  }, BotIcon))
   const kind = 'auto-todo'
   const id = 'dsh-auto-todo'
   ctx.effect(() => ctx.sidebarRightTabs.register({
